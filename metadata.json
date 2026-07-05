@@ -1,0 +1,8 @@
+{
+  "name": "Developer Credentials Vault",
+  "description": "A secure, minimalist, and modern dashboard to store and manage sensitive development credentials like SSH keys, API tokens, and database passwords with client-side AES-256 encryption.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

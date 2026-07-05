@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Credential": {
+      "title": "Credential",
+      "description": "An encrypted development credential stored securely by a developer.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title or label of the credential"
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the credential (e.g. SSH Key, API Token, Database Password, etc.)"
+        },
+        "usernameEnc": {
+          "type": "string",
+          "description": "AES-256 encrypted username"
+        },
+        "passwordEnc": {
+          "type": "string",
+          "description": "AES-256 encrypted password"
+        },
+        "hostIpEnc": {
+          "type": "string",
+          "description": "AES-256 encrypted host or IP address"
+        },
+        "notesEnc": {
+          "type": "string",
+          "description": "AES-256 encrypted additional notes or descriptions"
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who owns this credential"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the credential was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the credential was last updated"
+        }
+      },
+      "required": ["title", "category", "usernameEnc", "passwordEnc", "userId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "credentials/{credentialId}": {
+      "schema": "Credential",
+      "description": "User credentials, access restricted to the owning userId"
+    }
+  }
+}
